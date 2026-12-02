@@ -36,9 +36,9 @@ internal sealed class RegenerateMealPlanEndpoint : IEndpoint
         .WithName("RegenerateMealPlan")
         .WithSummary("Regenerate meal plan")
         .WithDescription(
-            "Creates a different version of the meal plan with the same constraints." +
-            "Locked entries are not changed, but dishes from other entries are declared as" +
-            "rejected and excluded from the new version. The solver can stay the same as in" +
+            "Creates a different version of the meal plan with the same constraints. " +
+            "Locked entries are not changed, but dishes from other entries are declared as " +
+            "rejected and excluded from the new version. The solver can stay the same as in " +
             "the first version if no solver in specified, but it is also possible to change it.")
         .WithTags(Tags.MealPlans)
         .Produces<GenerateMealPlanResponse>()

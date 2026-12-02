@@ -43,8 +43,8 @@ internal sealed class CompareSolversEndpoint : IEndpoint
         .WithName("CompareSolvers")
         .WithSummary("Compare solvers")
         .WithDescription(
-            "Runs four solvers using the same planning constraints and returns" +
-            "the metrics of solvers. Nothing is saved. Name, StartDate, and" +
+            "Runs four solvers using the same planning constraints and returns " +
+            "the metrics of solvers. Nothing is saved. Name, StartDate, and " +
             "Algorithm fields in the request body are not used.")
         .WithTags(Tags.MealPlans)
         .Produces<IReadOnlyCollection<SolverComparisonRow>>()

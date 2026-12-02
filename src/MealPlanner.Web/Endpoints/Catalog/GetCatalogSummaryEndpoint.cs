@@ -26,7 +26,7 @@ internal sealed class GetCatalogSummaryEndpoint : IEndpoint
         .WithName("GetCatalogSummary")
         .WithSummary("Catalog summary")
         .WithDescription(
-            "Shows how many dishes and ingredients are available and price range of dishes." +
+            "Shows how many dishes and ingredients are available and price range of dishes. " +
             "It helps the user in choosing a reasonable busget for the plan generation.")
         .WithTags(Tags.Catalog)
         .Produces<CatalogSummaryResponse>()

@@ -15,47 +15,47 @@ namespace MealPlanner.Web.Endpoints.Users;
 internal sealed class LoginEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app) =>
-    app.MapPost("auth/login", async (
-        LoginRequest request,
-        SignInManager<IdentityUser> signInManager,
-        UserManager<IdentityUser> userManager) =>
-    {
-        IdentityUser? user = await userManager.FindByEmailAsync(request.Email);
-
-        if (user is null)
+        app.MapPost("auth/login", async (
+            LoginRequest request,
+            SignInManager<IdentityUser> signInManager,
+            UserManager<IdentityUser> userManager) =>
         {
-            return ApiResults.Problem(
-                Result.Failure(AuthenticationErrors.InvalidCredentials));
-        }
+            IdentityUser? user = await userManager.FindByEmailAsync(request.Email);
 
-        SignInResult signIn = await signInManager.PasswordSignInAsync(
-            user,
-            request.Password,
-            request.RememberMe,
+            if (user is null)
+            {
+                return ApiResults.Problem(
+                    Result.Failure(AuthenticationErrors.InvalidCredentials));
+            }
 
-            // Failed login attempts are counted. Without this the
-            // password can be guessed repeatedly without restriction
-            lockoutOnFailure: true);
+            SignInResult signIn = await signInManager.PasswordSignInAsync(
+                user,
+                request.Password,
+                request.RememberMe,
 
-        if (signIn.IsLockedOut)
-        {
-            return ApiResults.Problem(Result.Failure(
-                Error.Problem(
-                    "Authentication.LockedOut",
-                    "Too many failed attempts. Please try again later.")));
-        }
+                // Failed login attempts are counted. Without this the
+                // password can be guessed repeatedly without restriction
+                lockoutOnFailure: true);
 
-        // The same error is returned for "user does not exist" and "incorrect password":
-        // different responses could allow to determine who is registered.
-        return signIn.Succeeded
+            if (signIn.IsLockedOut)
+            {
+                return ApiResults.Problem(Result.Failure(
+                    Error.Problem(
+                        "Authentication.LockedOut",
+                        "Too many failed attempts. Please try again later.")));
+            }
+
+            // The same error is returned for "user does not exist" and "incorrect password":
+            // different responses could allow to determine who is registered.
+            return signIn.Succeeded
             ? Results.NoContent()
             : ApiResults.Problem(Result.Failure(AuthenticationErrors.InvalidCredentials));
-    })
-    .AllowAnonymous()
-    .WithName("Login")
-    .WithSummary("Login")
-    .WithDescription("Validates the password and issues an authentication cookie.")
-    .WithTags(Tags.Users)
-    .Produces(StatusCodes.Status204NoContent)
-    .ProducesProblem(StatusCodes.Status400BadRequest);
+        })
+        .AllowAnonymous()
+        .WithName("Login")
+        .WithSummary("Login")
+        .WithDescription("Validates the password and issues an authentication cookie.")
+        .WithTags(Tags.Users)
+        .Produces(StatusCodes.Status204NoContent)
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 }

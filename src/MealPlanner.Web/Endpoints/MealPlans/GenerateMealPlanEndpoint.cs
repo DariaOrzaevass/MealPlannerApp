@@ -14,41 +14,41 @@ namespace MealPlanner.Web.Endpoints.MealPlans;
 internal sealed class GenerateMealPlanEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app) =>
-    app.MapPost("meal-plans", async (
-        GenerateMealPlanRequest request,
-        IUserContext userContext,
-        ICommandHandler<GenerateMealPlanCommand, GenerateMealPlanResponse> handler,
-        CancellationToken cancellationToken) =>
-    {
-
-        Result<UserId> userId = await userContext.GetUserIdAsync(cancellationToken);
-
-        if (userId.IsFailure)
+        app.MapPost("meal-plans", async (
+            GenerateMealPlanRequest request,
+            IUserContext userContext,
+            ICommandHandler<GenerateMealPlanCommand, GenerateMealPlanResponse> handler,
+            CancellationToken cancellationToken) =>
         {
-            return ApiResults.Problem(userId);
-        }
 
-        Result<GenerateMealPlanResponse> result =
+            Result<UserId> userId = await userContext.GetUserIdAsync(cancellationToken);
+
+            if (userId.IsFailure)
+            {
+                return ApiResults.Problem(userId);
+            }
+
+            Result<GenerateMealPlanResponse> result =
             await handler.Handle(ToCommand(request, userId.Value), cancellationToken);
 
-        return result.IsSuccess
+            return result.IsSuccess
             ? Results.Ok(result.Value)
             : ApiResults.Problem(result);
-    })
-    .WithName("GenerateMealPlan")
-    .WithSummary("Generate meal plan")
-    .WithDescription(
-        "Generates a meal plan with a chosen solver and saves it. Returns " +
-        "search metrics: execution time, number of explored nodes, proportion " +
-        "of budget used, diversity index. There are different types of failures. " +
-        "Planning.NoCandidates means that no dishes satisfy the constraints. " +
-        "Planning.Infeasible means that it has been established that no feasible " +
-        "plan exist for this problem. Planning.Exhausted means that the " +
-        "solver did not finish whithin the allowed search limits.")
-    .WithTags(Tags.MealPlans)
-    .Produces<GenerateMealPlanResponse>()
-    .ProducesValidationProblem()
-    .ProducesProblem(StatusCodes.Status400BadRequest);
+        })
+        .WithName("GenerateMealPlan")
+        .WithSummary("Generate meal plan")
+        .WithDescription(
+            "Generates a meal plan with a chosen solver and saves it. Returns " +
+            "search metrics: execution time, number of explored nodes, proportion " +
+            "of budget used, diversity index. There are different types of failures. " +
+            "Planning.NoCandidates means that no dishes satisfy the constraints. " +
+            "Planning.Infeasible means that it has been established that no feasible " +
+            "plan exist for this problem. Planning.Exhausted means that the " +
+            "solver did not finish whithin the allowed search limits.")
+        .WithTags(Tags.MealPlans)
+        .Produces<GenerateMealPlanResponse>()
+        .ProducesValidationProblem()
+        .ProducesProblem(StatusCodes.Status400BadRequest);
 
     private static GenerateMealPlanCommand ToCommand(
         GenerateMealPlanRequest request,

@@ -24,9 +24,9 @@ internal sealed class GetCatalogOptionsEndpoint : IEndpoint
         .WithName("GetCatalogOptions")
         .WithSummary("Reference data for constraints")
         .WithDescription(
-            "Returns allergens and ingredients with their identifiers." +
-            "They are needed to construct the request for" +
-            "meal-planning generation, where allergens and" +
+            "Returns allergens and ingredients with their identifiers. " +
+            "They are needed to construct the request for " +
+            "meal-planning generation, where allergens and " +
             "disliked ingredients are specified by identifiers.")
         .WithTags(Tags.Catalog)
         .Produces<CatalogOptionsResponse>()

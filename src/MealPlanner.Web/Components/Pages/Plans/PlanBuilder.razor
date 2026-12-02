@@ -83,17 +83,17 @@ presses buttons and the result must apper without the reload. *@
 
             <label>
                 Min daily calories
-                <input type="number" min="0" placeholder="no limit" @bind="_minCalories" />
+                <input type="number" step="100" min="0" placeholder="no limit" @bind="_minCalories" />
             </label>
 
             <label>
                 Max daily calories
-                <input type="number" min="0" placeholder="no limit" @bind="_maxCalories" />
+                <input type="number" step="100" min="0" placeholder="no limit" @bind="_maxCalories" />
             </label>
 
             <label>
                 Max cooking time in minutes
-                <input type="number" min="1" placeholder="no limit" @bind="_maxCookingTime" />
+                <input type="number" step="5" min="1" placeholder="no limit" @bind="_maxCookingTime" />
             </label>
         </div>
 
